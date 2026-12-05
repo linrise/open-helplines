@@ -34,6 +34,7 @@ class Codes:
     BODY_TOO_LARGE = "E_BODY_TOO_LARGE"
     BAD_REQUEST = "E_BAD_REQUEST"
     NOT_FOUND = "E_NOT_FOUND"
+    INTERNAL = "E_INTERNAL"
 
     # keys / crypto / storage
     KEY_MISSING = "E_KEY_MISSING"

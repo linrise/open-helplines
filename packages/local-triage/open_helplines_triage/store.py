@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .crypto import FieldCipher, Kek, WrappedKey, new_dek
+from .crypto import EncryptedField, FieldCipher, Kek, WrappedKey, new_dek
 from .errors import Codes, TriageError
 from .validation import RecordValidator
 
@@ -189,8 +189,6 @@ class CaseStore:
             counter_bytes=self._settings.crypto.nonce_counter_bytes,
         )
         try:
-            from .crypto import EncryptedField
-
             record: dict[str, Any] = {}
             for field_row in field_rows:
                 blob = EncryptedField(

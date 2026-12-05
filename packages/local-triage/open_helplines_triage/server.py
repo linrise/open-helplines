@@ -236,8 +236,15 @@ class _Handler(BaseHTTPRequestHandler):
         if route.startswith("/api/v1/cases/"):
             route = "/api/v1/cases/{ref}"
         if status >= 500:
-            log_error(app.logger, "http_request", Codes.BAD_REQUEST, route=route,
-                      method=method, status=status, duration_ms=int(duration * 1000))
+            log_error(
+                app.logger,
+                "http_request",
+                Codes.INTERNAL,
+                route=route,
+                method=method,
+                status=status,
+                duration_ms=int(duration * 1000),
+            )
         else:
             log_event(app.logger, "http_request", route=route, method=method,
                       status=status, duration_ms=int(duration * 1000))
