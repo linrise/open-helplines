@@ -26,7 +26,9 @@ def extract(data: bytes, ctx: ExtractContext) -> Extraction:
     except Exception as exc:  # openpyxl raises several package-specific errors
         raise TriageError(Codes.CORRUPT, detail={"reason": "xlsx"}) from exc
 
-    result = Extraction(adapter_id=ADAPTER_ID, format="xlsx")
+    result = Extraction(
+        adapter_id=ADAPTER_ID, format="xlsx", max_value_chars=ctx.limit("max_value_chars")
+    )
     lines: list[str] = []
     try:
         for sheet in workbook.worksheets:
@@ -51,7 +53,9 @@ def extract(data: bytes, ctx: ExtractContext) -> Extraction:
                     rest = values[2:]
                 for coordinate, value in rest:
                     pointer = f"/{sheet_name}/{_escape(str(coordinate))}"
-                    result.add_extra(pointer, None, _safe_value(value))
+                    result.add_extra(
+                        pointer, None, _safe_value(value, ctx.limit("max_value_chars"))
+                    )
                 if len(lines) > ctx.limit("csv_max_rows"):
                     raise TriageError(Codes.TOO_LARGE, detail={"rows": len(lines)})
     finally:
@@ -63,7 +67,8 @@ def extract(data: bytes, ctx: ExtractContext) -> Extraction:
     return result
 
 
-def _safe_value(value) -> object:  # type: ignore[no-untyped-def]
-    if isinstance(value, (str, int, float, bool)) or value is None:
-        return value[:2000] if isinstance(value, str) else value
-    return str(value)[:2000]
+def _safe_value(value, max_chars: int) -> object:  # type: ignore[no-untyped-def]
+    if isinstance(value, (int, float, bool)) or value is None:
+        return value
+    text = value if isinstance(value, str) else str(value)
+    return text[:max_chars]

@@ -34,6 +34,7 @@ class ExtractContext:
 class Extraction:
     adapter_id: str
     format: str
+    max_value_chars: int = 0
     fields: dict[str, Any] = field(default_factory=dict)
     extra: list[dict[str, Any]] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
@@ -64,6 +65,9 @@ class Extraction:
         conf: float = 1.0,
         pii_like: bool = False,
     ) -> None:
+        if self.max_value_chars and isinstance(value, str) and len(value) > self.max_value_chars:
+            value = value[: self.max_value_chars]
+            self.warn(Codes.W_PARTIAL)
         self.extra.append(
             {
                 "pointer": pointer,
@@ -154,4 +158,4 @@ def apply_label_row(extraction, profile, cells: Sequence[tuple[str, str]]) -> No
         if pair is not None:
             apply_profile(extraction, profile, pair[0], pair[1], pointer=pointer)
         else:
-            extraction.add_extra(pointer, None, text[:2000])
+            extraction.add_extra(pointer, None, text)

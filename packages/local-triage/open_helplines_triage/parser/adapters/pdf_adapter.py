@@ -46,7 +46,9 @@ def extract(data: bytes, ctx: ExtractContext) -> Extraction:
     except (PDFSyntaxError, ValueError) as exc:
         raise TriageError(Codes.CORRUPT, detail={"reason": "pdf"}) from exc
 
-    result = Extraction(adapter_id=ADAPTER_ID, format="pdf")
+    result = Extraction(
+        adapter_id=ADAPTER_ID, format="pdf", max_value_chars=ctx.limit("max_value_chars")
+    )
     result.text = text
     result.add_extra("/meta/pages", "pages", len(selected), conf=1.0)
     if truncated:

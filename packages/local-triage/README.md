@@ -121,7 +121,7 @@ workflow file (the GitHub App used here lacks the `workflows` permission).
 ## Tests
 
 ```bash
-python -m pytest        # 129 tests, ~14s, no network
+python -m pytest        # 130 tests, ~14s, no network
 ```
 
 The suite includes the egress probes, a canary-token leak test across logs/DB/blobs, zip

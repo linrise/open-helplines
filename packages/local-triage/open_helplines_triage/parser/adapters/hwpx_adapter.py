@@ -47,7 +47,9 @@ def extract(data: bytes, ctx: ExtractContext) -> Extraction:
         if not sections:
             raise TriageError(Codes.CORRUPT, detail={"reason": "no-section"})
 
-        result = Extraction(adapter_id=ADAPTER_ID, format="hwpx")
+        result = Extraction(
+        adapter_id=ADAPTER_ID, format="hwpx", max_value_chars=ctx.limit("max_value_chars")
+    )
         lines: list[str] = []
         paragraph_index = 0
         table_index = 0

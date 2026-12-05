@@ -81,6 +81,8 @@ zip_max_ratio = 100
 zip_max_uncompressed_bytes = 524288000
 max_output_bytes = 8388608
 memory_limit_bytes = 1073741824
+# Per-value cap for extra entries (a single cell or paragraph).
+max_value_chars = 2000
 decode_candidates = ["utf-8-sig", "cp949", "euc-kr", "utf-16"]
 sandbox_enabled = false
 sandbox_exec = "/usr/bin/sandbox-exec"

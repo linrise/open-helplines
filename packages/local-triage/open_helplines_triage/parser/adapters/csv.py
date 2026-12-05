@@ -30,7 +30,9 @@ def _looks_like_header(first: list[str], second: list[str] | None) -> bool:
 
 def extract(data: bytes, ctx: ExtractContext) -> Extraction:
     text, encoding, fell_back = decode_text(data, ctx.decode_candidates)
-    result = Extraction(adapter_id=ADAPTER_ID, format="csv")
+    result = Extraction(
+        adapter_id=ADAPTER_ID, format="csv", max_value_chars=ctx.limit("max_value_chars")
+    )
     result.text = text
     if fell_back:
         result.warn(Codes.W_ENCODING_FALLBACK)

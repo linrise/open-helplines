@@ -79,3 +79,14 @@ def test_text_named_docx_is_still_text(ingestor, store):
     result = ingestor.ingest_bytes(data, filename="fake.docx")
     assert result.ok
     assert result.format == "txt"
+
+
+def test_long_values_are_capped_by_config(make_xlsx, ingestor, store, settings):
+    long_value = "가" * 5000
+    path = make_xlsx([["비고", long_value]])
+    result = ingestor.ingest_path(path)
+    assert result.ok, result.error_code
+    record = store.get_case(result.case_ref)
+    capped = record["extra"][0]["value"]
+    assert len(capped) == settings.parser.max_value_chars
+    assert Codes.W_PARTIAL in record["warnings"]

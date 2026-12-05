@@ -85,6 +85,7 @@ class ParserRunner:
             "zip_max_ratio": parser.zip_max_ratio,
             "zip_max_uncompressed_bytes": parser.zip_max_uncompressed_bytes,
             "max_output_bytes": parser.max_output_bytes,
+            "max_value_chars": parser.max_value_chars,
             "csv_max_rows": parser.csv_max_rows,
             "pdf_max_pages": parser.pdf_max_pages,
         }

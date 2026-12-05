@@ -24,7 +24,9 @@ def extract(data: bytes, ctx: ExtractContext) -> Extraction:
     except Exception as exc:  # python-docx raises several package-specific errors
         raise TriageError(Codes.CORRUPT, detail={"reason": "docx"}) from exc
 
-    result = Extraction(adapter_id=ADAPTER_ID, format="docx")
+    result = Extraction(
+        adapter_id=ADAPTER_ID, format="docx", max_value_chars=ctx.limit("max_value_chars")
+    )
     lines: list[str] = []
 
     for index, paragraph in enumerate(document.paragraphs, start=1):

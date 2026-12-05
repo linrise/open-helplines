@@ -122,6 +122,7 @@ class ParserSettings:
     zip_max_uncompressed_bytes: int
     max_output_bytes: int
     memory_limit_bytes: int
+    max_value_chars: int
     decode_candidates: tuple[str, ...]
     sandbox_enabled: bool
     sandbox_exec: str
@@ -403,6 +404,7 @@ def load_settings(
         "parser.zip_max_uncompressed_bytes",
         "parser.max_output_bytes",
         "parser.memory_limit_bytes",
+        "parser.max_value_chars",
         "parser.csv_max_rows",
         "parser.pdf_max_pages",
     ):
@@ -426,6 +428,9 @@ def load_settings(
         max_output_bytes=_as_int(_get(raw, "parser.max_output_bytes"), "parser.max_output_bytes"),
         memory_limit_bytes=_as_int(
             _get(raw, "parser.memory_limit_bytes"), "parser.memory_limit_bytes"
+        ),
+        max_value_chars=_as_int(
+            _get(raw, "parser.max_value_chars"), "parser.max_value_chars"
         ),
         decode_candidates=decode_candidates,
         sandbox_enabled=_as_bool(_get(raw, "parser.sandbox_enabled"), "parser.sandbox_enabled"),
