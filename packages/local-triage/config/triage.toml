@@ -1,0 +1,98 @@
+# Default configuration for the local triage scaffold.
+#
+# Every tunable of the application lives in this file. Code carries no fallback
+# values: if a key is missing the process refuses to start (E_CONFIG_MISSING).
+# Override any value with an environment variable using double underscores:
+#   TRIAGE_SERVER__PORT=9090  TRIAGE_STORAGE__DATA_DIR=/tmp/x
+# or with a local .env file next to this file (see .env.example).
+
+base_dir = "."
+
+[server]
+host = "127.0.0.1"
+port = 8787
+token_bytes = 32
+max_body_bytes = 262144
+# A request whose Host header is not one of these is rejected (DNS rebinding).
+allowed_hosts = ["127.0.0.1", "localhost"]
+# Origins accepted on state-changing routes. Empty means "no browser origin".
+allowed_origins = []
+# Access log lines are emitted through the redacting logger.
+access_log = false
+
+[lan]
+# D2: interface and contract only. Default OFF.
+enabled = false
+# Must be one concrete interface address when enabled. 0.0.0.0 is refused.
+bind_host = ""
+pairing_store = ""
+session_rekey_seconds = 1800
+session_rekey_frames = 1048576
+
+[storage]
+data_dir = "var/data"
+db_file = "triage.db"
+blob_dir = "blobs"
+file_mode = "600"
+dir_mode = "700"
+journal_mode = "WAL"
+temp_store = "MEMORY"
+busy_timeout_ms = 5000
+synchronous = "FULL"
+
+[crypto]
+algorithm = "AES-256-GCM"
+# file | env | keychain
+key_source = "file"
+key_file = "var/keys/master.key"
+keychain_service = "open-helplines-triage"
+keychain_account = "master"
+key_bytes = 32
+nonce_prefix_bytes = 4
+nonce_counter_bytes = 8
+mlock = true
+associated_data_version = "v1"
+
+[logging]
+file = "var/log/triage.jsonl"
+level = "INFO"
+hmac_bytes = 8
+third_party_level = "WARNING"
+max_value_chars = 64
+console = true
+
+[egress]
+# Empty list = every non-loopback destination is refused by the guard.
+http_allowlist = []
+# Loopback is the app's own transport (API, local model) and stays reachable.
+loopback_allowed = true
+# When non-empty, outbound loopback is limited to these ports.
+allow_loopback_ports = []
+# Targets used only by the self-check probes; they must be refused.
+probe_hosts = ["1.1.1.1", "2606:4700:4700::1111"]
+probe_port = 443
+probe_dns = "example.com"
+
+[parser]
+timeout_seconds = 10
+max_input_bytes = 52428800
+zip_max_entries = 10000
+zip_max_ratio = 100
+zip_max_uncompressed_bytes = 524288000
+max_output_bytes = 8388608
+memory_limit_bytes = 1073741824
+decode_candidates = ["utf-8-sig", "cp949", "euc-kr", "utf-16"]
+sandbox_enabled = false
+sandbox_exec = "/usr/bin/sandbox-exec"
+csv_sniff_delimiter = true
+csv_max_rows = 50000
+pdf_max_pages = 200
+
+[parser.profile]
+file = "config/profiles.toml"
+
+[triage]
+rules_file = "config/risk_rules.toml"
+schema_file = "config/canonical.schema.json"
+passed_tense_window_chars = 24
+negation_window_chars = 12

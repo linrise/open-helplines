@@ -1,0 +1,43 @@
+# Mapping profile (declarative, so a new form does not need code changes).
+# Label matching ignores spaces, punctuation and case.
+
+timezone_offset = "+09:00"
+datetime_formats = [
+  "%Y-%m-%d %H:%M:%S",
+  "%Y-%m-%d %H:%M",
+  "%Y-%m-%d",
+  "%Y.%m.%d %H:%M",
+  "%Y.%m.%d",
+  "%Y/%m/%d %H:%M",
+  "%Y%m%d%H%M",
+  "%Y%m%d",
+]
+
+[fields]
+occurred_at = ["상담일시", "상담일자", "상담날짜", "일시", "날짜", "date", "occurred_at", "datetime"]
+channel = ["상담경로", "상담채널", "경로", "채널", "channel"]
+operator = ["상담원", "상담사", "직원번호", "담당자", "operator", "staff"]
+age_band = ["연령대", "나이대", "연령", "나이", "age", "age_band"]
+region_code = ["지역코드", "시군구코드", "지역", "region_code", "region"]
+
+[channel_map]
+"전화" = "phone"
+"유선" = "phone"
+"전화상담" = "phone"
+"문자" = "text"
+"문자메시지" = "text"
+"SMS" = "text"
+"채팅" = "chat"
+"온라인채팅" = "chat"
+"카카오톡" = "chat"
+"대면" = "in_person"
+"방문" = "in_person"
+"대면상담" = "in_person"
+
+[pii]
+# Direct identifiers are never promoted to a canonical field; they stay in extra
+# with pii_like=true so the UI can warn and the operator can decide.
+labels = [
+  "성명", "이름", "연락처", "전화번호", "휴대폰", "휴대전화", "주소", "생년월일",
+  "주민등록번호", "보호자", "보호자연락처", "이메일", "계좌번호", "카드번호",
+]

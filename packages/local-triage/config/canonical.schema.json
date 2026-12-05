@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/linrise/open-helplines/packages/local-triage/config/canonical.schema.json",
+  "title": "Local triage canonical record",
+  "description": "Normalised counselling-note record. Direct identifiers (name, phone, address, date of birth) are deliberately absent; they stay in `extra` flagged as pii_like.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_ref", "created_at", "channel", "age_band", "risk_terms", "agency_refs", "source", "extra"],
+  "properties": {
+    "case_ref": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "occurred_at": {"type": ["string", "null"], "format": "date-time"},
+    "channel": {
+      "type": "string",
+      "enum": ["phone", "text", "chat", "in_person", "unknown"]
+    },
+    "age_band": {
+      "type": "string",
+      "enum": ["10s", "20s", "30s", "40s", "50s", "60s", "70s+", "unknown"]
+    },
+    "region_code": {"type": ["string", "null"], "pattern": "^[0-9]{5}$"},
+    "risk_terms": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-z0-9_]{1,32}$"}
+    },
+    "agency_refs": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-z]{2}-[a-z0-9-]{2,48}$"}
+    },
+    "operator": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9_-]{1,24}$"},
+    "text": {"type": "string", "maxLength": 2000000},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "sha256", "bytes", "adapter_id", "adapter_ver"],
+      "properties": {
+        "format": {"type": "string", "pattern": "^[a-z]{2,12}$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "adapter_id": {"type": "string", "pattern": "^[a-z]{2,12}$"},
+        "adapter_ver": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+        "declared_extension": {"type": ["string", "null"], "pattern": "^[a-z0-9]{1,8}$"}
+      }
+    },
+    "extra": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pointer", "value", "type", "adapter"],
+        "properties": {
+          "pointer": {"type": "string", "minLength": 1, "maxLength": 256},
+          "label": {"type": ["string", "null"], "maxLength": 120},
+          "value": {"type": ["string", "number", "boolean", "null"]},
+          "type": {"type": "string", "enum": ["string", "number", "date", "bool", "null"]},
+          "conf": {"type": "number", "minimum": 0, "maximum": 1},
+          "adapter": {"type": "string", "pattern": "^[a-z]{2,12}@[0-9]+\\.[0-9]+$"},
+          "pii_like": {"type": "boolean"}
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[EW]_[A-Z0-9_]{1,47}$"}
+    }
+  }
+}
