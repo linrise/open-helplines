@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../schemas/helpline.schema.json",
+  "$comment": "PROPOSAL — not validated data. This file intentionally lives outside data/countries/ and carries metadata that the record schema forbids, so it cannot be shipped by accident. See README.md.",
+  "country": "KR",
+  "verification_status": "source-verified_not-dial-tested",
+  "verified_at_semantics": "Each record's verified_at is the date its operator pages were checked. It is NOT a date on which the number was dialled; upstream CONTRIBUTING requires a dialled date, so this file is not submittable as-is.",
+  "dial_tested": false,
+  "dial_test_note": "Deliberately not performed: occupying a crisis line to test a number can delay a real caller. A dial test needs an explicit human decision and a quiet moment.",
+  "prepared_at": "2026-12-05",
+  "prepared_by": "AINUS team (fork of Kouki-odaka/open-helplines)",
+  "upstream_pr": "on hold pending the dial-test decision",
+  "records": [
+    {
+      "id": "kr-109-suicide-crisis",
+      "country": "KR",
+      "name": "Suicide Prevention Crisis Line 109",
+      "local_name": "자살예방 상담전화 109",
+      "category": "suicide_prevention",
+      "secondary_categories": [
+        "mental_health",
+        "general_crisis"
+      ],
+      "contacts": [
+        {
+          "method": "phone",
+          "number": "+82109",
+          "languages": [
+            "ko"
+          ],
+          "hours": "24/7",
+          "free": true,
+          "anonymous": true
+        },
+        {
+          "method": "chat",
+          "url": "https://www.129.go.kr/etc/madlan",
+          "languages": [
+            "ko"
+          ],
+          "hours": "24/7",
+          "free": true,
+          "anonymous": true
+        }
+      ],
+      "description": "South Korea's unified national suicide prevention crisis line, opened 1 January 2024 by the Ministry of Health and Welfare, replacing the former 1393. Text and messenger counselling runs as 'Madeullean'.",
+      "website": "https://www.129.go.kr/109/",
+      "verified_at": "2026-12-05",
+      "source": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1479607",
+      "government_backed": true,
+      "tags": [
+        "government",
+        "consolidated",
+        "short-code",
+        "formerly-1393",
+        "text-chat"
+      ]
+    },
+    {
+      "id": "kr-1388-youth-counseling",
+      "country": "KR",
+      "name": "Youth Counselling Phone 1388",
+      "local_name": "청소년상담 1388",
+      "category": "youth",
+      "secondary_categories": [
+        "general_crisis",
+        "mental_health"
+      ],
+      "contacts": [
+        {
+          "method": "phone",
+          "number": "+821388",
+          "languages": [
+            "ko"
+          ],
+          "hours": "24/7",
+          "free": true,
+          "anonymous": true
+        },
+        {
+          "method": "text",
+          "number": "+821388",
+          "languages": [
+            "ko"
+          ],
+          "hours": "24/7",
+          "free": true,
+          "anonymous": true
+        },
+        {
+          "method": "chat",
+          "url": "https://www.1388.go.kr",
+          "languages": [
+            "ko"
+          ],
+          "hours": "24/7",
+          "free": true,
+          "anonymous": true
+        }
+      ],
+      "description": "National youth counselling line for ages 9 to 24 and their parents, run by the Korea Youth Counselling and Welfare Development Institute. Phone, text, KakaoTalk and web chat, 24 hours a day.",
+      "website": "https://www.1388.go.kr",
+      "verified_at": "2026-12-05",
+      "source": "https://www.korea.kr/news/policyNewsView.do?newsId=148940556",
+      "government_backed": true,
+      "tags": [
+        "government",
+        "short-code",
+        "text-chat",
+        "under-25"
+      ]
+    },
+    {
+      "id": "kr-1366-women-emergency",
+      "country": "KR",
+      "name": "Women's Emergency Hotline 1366",
+      "local_name": "여성긴급전화 1366",
+      "category": "domestic_violence",
+      "secondary_categories": [
+        "sexual_violence",
+        "general_crisis"
+      ],
+      "contacts": [
+        {
+          "method": "phone",
+          "number": "+821366",
+          "languages": [
+            "ko"
+          ],
+          "hours": "24/7",
+          "free": false,
+          "anonymous": true
+        },
+        {
+          "method": "chat",
+          "url": "https://www.women1366.kr",
+          "languages": [
+            "ko"
+          ],
+          "hours": "24/7",
+          "free": true,
+          "anonymous": true
+        }
+      ],
+      "description": "National emergency hotline for victims of domestic violence, sexual violence, stalking and dating violence, operated by the Ministry of Gender Equality and Family. First response, shelters and referrals.",
+      "website": "https://www.mogef.go.kr/cc/wcc/cc_wcc_f001.do",
+      "verified_at": "2026-12-05",
+      "source": "https://www.mogef.go.kr/cc/wcc/cc_wcc_f001.do",
+      "government_backed": true,
+      "tags": [
+        "government",
+        "short-code",
+        "toll-charges",
+        "stalking",
+        "shelter"
+      ]
+    },
+    {
+      "id": "kr-1577-0199-mental-health",
+      "country": "KR",
+      "name": "Mental Health Crisis Counselling Phone 1577-0199",
+      "local_name": "정신건강 위기상담전화",
+      "category": "mental_health",
+      "secondary_categories": [
+        "suicide_prevention",
+        "general_crisis"
+      ],
+      "contacts": [
+        {
+          "method": "phone",
+          "number": "+8215770199",
+          "languages": [
+            "ko"
+          ],
+          "hours": "24/7",
+          "free": false,
+          "anonymous": true
+        }
+      ],
+      "description": "National mental health crisis line that routes callers to their local or regional mental health welfare centre, staffed by mental health professionals. Night and holiday calls go to regional centres.",
+      "website": "https://www.mohw.go.kr/menu.es?mid=a10706040100",
+      "verified_at": "2026-12-05",
+      "source": "https://www.mohw.go.kr/menu.es?mid=a10706040100",
+      "government_backed": true,
+      "tags": [
+        "government",
+        "regional-referral",
+        "toll-charges"
+      ]
+    },
+    {
+      "id": "kr-1588-9191-lifeline",
+      "country": "KR",
+      "name": "Lifeline Korea",
+      "local_name": "생명의전화",
+      "category": "suicide_prevention",
+      "secondary_categories": [
+        "general_crisis",
+        "grief"
+      ],
+      "contacts": [
+        {
+          "method": "phone",
+          "number": "+8215889191",
+          "languages": [
+            "ko"
+          ],
+          "hours": "24/7",
+          "free": false,
+          "anonymous": true
+        }
+      ],
+      "description": "Nationwide 24-hour telephone counselling service run by Lifeline Korea, a social welfare foundation that has provided telephone crisis counselling since 1976. Volunteer counsellors take calls year-round.",
+      "website": "https://lifeline.or.kr/",
+      "verified_at": "2026-12-05",
+      "source": "https://www.lifeline.or.kr/business/caution.php",
+      "government_backed": false,
+      "tags": [
+        "ngo",
+        "volunteer",
+        "toll-charges"
+      ]
+    }
+  ]
+}

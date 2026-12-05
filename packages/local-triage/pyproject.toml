@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "open-helplines-triage"
+version = "0.1.0"
+description = "Local-only, encrypted triage scaffold for crisis-counselling notes (127.0.0.1 only, no egress)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "AINUS team" }]
+dependencies = [
+  "cryptography>=42.0.0",
+  "jsonschema>=4.20.0",
+  "openpyxl>=3.1.0",
+  "pdfminer.six>=20231228",
+  "python-docx>=1.1.0",
+  "tomli>=2.0.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.5.0"]
+
+[project.scripts]
+triage = "open_helplines_triage.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["open_helplines_triage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+# S104: the wildcard literal appears only in deny-lists.
+# S603: the two subprocess calls are the parser worker and macOS `security`.
+ignore = ["S101", "S104", "S603"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S104", "S105", "S106", "E501"]

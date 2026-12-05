@@ -1,0 +1,56 @@
+# Deterministic risk-signal rules.
+#
+# Recall first: over-flagging costs a human one second, missing costs more.
+# A matching sentence can be cancelled by a negation ("죽고 싶지 않아") and a
+# passed-tense marker downgrades the band ("작년에 ..."). No rule dials anything.
+
+[[rules]]
+id = "suicidal_ideation"
+band = "urgent"
+terms = ["suicidal_ideation"]
+patterns = [
+  "죽고\\s*싶",
+  "죽어\\s*버리",
+  "자살",
+  "목숨을\\s*끊",
+  "스스로\\s*목숨",
+]
+negations = [
+  "죽고\\s*싶지\\s*않",
+  "죽고\\s*싶은\\s*생각\\s*(?:은|이)?\\s*없",
+  "자살\\s*생각\\s*(?:은|이)?\\s*없",
+  "죽을\\s*생각\\s*(?:은|이)?\\s*없",
+]
+past_markers = ["작년", "예전", "과거", "지난달", "했었", "였었"]
+
+[[rules]]
+id = "self_harm"
+band = "elevated"
+terms = ["self_harm"]
+patterns = ["자해", "손목을\\s*긋", "스스로\\s*다치"]
+negations = ["자해\\s*(?:는|를)?\\s*안", "자해\\s*생각\\s*(?:은|이)?\\s*없"]
+past_markers = ["작년", "예전", "과거", "했었"]
+
+[[rules]]
+id = "hopelessness"
+band = "elevated"
+terms = ["hopelessness"]
+patterns = ["희망이\\s*없", "더\\s*이상\\s*못\\s*살", "끝내고\\s*싶"]
+negations = ["희망이\\s*없지\\s*않"]
+past_markers = ["작년", "예전", "과거", "했었"]
+
+[[rules]]
+id = "acute_distress"
+band = "elevated"
+terms = ["acute_distress"]
+patterns = ["숨을\\s*못\\s*쉬", "죽을\\s*것\\s*같", "미칠\\s*것\\s*같"]
+negations = []
+past_markers = ["작년", "예전", "과거", "했었"]
+
+[[rules]]
+id = "violence_exposure"
+band = "urgent"
+terms = ["violence_exposure"]
+patterns = ["때렸", "맞았", "협박", "감금", "흉기"]
+negations = []
+past_markers = ["작년", "예전", "과거", "했었"]
