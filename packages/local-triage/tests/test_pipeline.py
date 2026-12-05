@@ -115,3 +115,23 @@ def test_risk_terms_are_extracted(ingestor, store):
     record = store.get_case(result.case_ref)
     assert "suicidal_ideation" in record["risk_terms"]
     assert record["text"].startswith("자유 서술")
+
+
+def test_adapter_crash_becomes_a_reported_failure(settings, store, kek, canary: str):
+    from open_helplines_triage.logsafe import configure_logging
+    from open_helplines_triage.pipeline import Ingestor
+
+    logger, redactor = configure_logging(settings)
+    ingestor = Ingestor(settings, store, kek=kek, logger=logger, redactor=redactor)
+
+    class ExplodingRunner:
+        def run(self, **_kwargs):
+            raise RuntimeError(canary)
+
+    ingestor._runner = ExplodingRunner()
+    result = ingestor.ingest_bytes(b"plain text", filename="x.txt")
+    assert result.ok is False
+    assert result.error_code == Codes.ADAPTER_FAILED
+    log_text = settings.logging.file.read_text(encoding="utf-8")
+    assert canary not in log_text
+    assert '"exception":"RuntimeError"' in log_text

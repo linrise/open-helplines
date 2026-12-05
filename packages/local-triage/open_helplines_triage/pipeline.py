@@ -145,6 +145,14 @@ class Ingestor:
             )
             self._log("ingest_error", result="fail", code=exc.code)
             return result
+        except Exception as exc:  # an adapter bug must not take the process down
+            self._log(
+                "ingest_error",
+                result="fail",
+                code=Codes.ADAPTER_FAILED,
+                exception=type(exc).__name__,
+            )
+            return IngestResult(ok=False, error_code=Codes.ADAPTER_FAILED)
 
     # -- helpers ---------------------------------------------------------- #
     def _sniff_limits(self) -> dict[str, int]:
